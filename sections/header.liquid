@@ -1,199 +1,226 @@
-<header class="site-header">
+<header class="site-header {% if settings.enable_sticky_header %}is-sticky{% endif %}">
 
   <div class="header-container">
 
-    <!-- Mobile menu button -->
-    <button class="menu-toggle header-icon" aria-label="Open menu">
-      ☰
-    </button>
+```
+<!-- Mobile menu button -->
+<button
+  class="menu-toggle header-icon"
+  aria-label="Open menu"
+  aria-controls="MobileMenu"
+  aria-expanded="false"
+>
+  ☰
+</button>
 
 
-    <!-- Logo -->
-    <div class="header-logo">
+<!-- Logo -->
+<div class="header-logo">
 
-      <a href="{{ routes.root_url }}">
+  <a href="{{ routes.root_url }}">
 
-        {% if settings.logo != blank %}
-          {{ settings.logo | image_url: width: 200 | image_tag: alt: shop.name }}
-        {% else %}
-          {{ shop.name }}
-        {% endif %}
+    {% if settings.logo != blank %}
+      {{ settings.logo
+        | image_url: width: settings.logo_width
+        | image_tag:
+          widths: '80,120,160,200,240',
+          alt: settings.logo.alt | default: shop.name,
+          loading: 'eager'
+      }}
+    {% else %}
+      {{ shop.name }}
+    {% endif %}
 
+  </a>
+
+</div>
+
+
+<!-- Desktop Navigation -->
+<nav class="header-menu" role="navigation">
+
+  {% if section.settings.menu != blank %}
+
+    {% for link in section.settings.menu.links %}
+
+      <a
+        href="{{ link.url }}"
+        class="menu-link {% if link.current %}active{% endif %}"
+      >
+        {{ link.title }}
       </a>
 
-    </div>
+    {% endfor %}
+
+  {% endif %}
+
+</nav>
 
 
-    <!-- Desktop Navigation -->
-    <nav class="header-menu">
+<!-- Header Icons -->
+<div class="header-icons">
 
-      {% if section.settings.menu != blank %}
-        {% for link in section.settings.menu.links %}
-          <a href="{{ link.url }}" class="menu-link">
-            {{ link.title }}
-          </a>
-        {% endfor %}
-      {% endif %}
+  {% if shop.customer_accounts_enabled %}
 
-    </nav>
+    <shopify-account
+      menu="{{ section.settings.customer_account_menu }}"
+      class="header-icon"
+      aria-label="Account"
+    >
+      {{ 'icon-account.svg' | inline_asset_content }}
+    </shopify-account>
 
-
-    <!-- Header Icons -->
-    <div class="header-icons">
-
-      {% if shop.customer_accounts_enabled %}
-        <shopify-account
-          menu="{{ section.settings.customer_account_menu }}"
-          class="header-icon"
-          aria-label="Account"
-        >
-          {{ 'icon-account.svg' | inline_asset_content }}
-        </shopify-account>
-      {% endif %}
+  {% endif %}
 
 
-      <a href="{{ routes.cart_url }}" class="header-icon cart-icon" aria-label="Cart">
+  <a href="{{ routes.cart_url }}" class="header-icon cart-icon" aria-label="Cart">
 
-        {% if cart and cart.item_count > 0 %}
-          <span class="cart-count">
-            {{ cart.item_count }}
-          </span>
-        {% endif %}
+    {% if cart.item_count > 0 %}
+      <span class="cart-count">
+        {{ cart.item_count }}
+      </span>
+    {% endif %}
 
-        {{ 'icon-cart.svg' | inline_asset_content }}
+    {{ 'icon-cart.svg' | inline_asset_content }}
 
-      </a>
+  </a>
 
-    </div>
+</div>
+```
 
   </div>
 
 </header>
 
-
-
 {% stylesheet %}
 
 .site-header{
-  border-bottom:1px solid rgba(0,0,0,.08);
-  background:var(--color-background);
-  position:sticky;
-  top:0;
-  z-index:50;
+border-bottom:1px solid rgba(0,0,0,.08);
+background:var(--color-background);
+z-index:50;
+}
+
+.site-header.is-sticky{
+position:sticky;
+top:0;
 }
 
 .header-container{
-  max-width:1200px;
-  margin:auto;
-  padding:16px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+max-width:var(--page-width);
+margin:auto;
+padding:16px var(--page-margin);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
 }
 
 .header-logo img{
-  max-height:36px;
-  width:auto;
+width:var(--logo-width);
+height:auto;
 }
 
 .header-logo a{
-  font-size:1.4rem;
-  font-weight:700;
-  text-decoration:none;
-  color:var(--color-foreground);
+font-size:1.4rem;
+font-weight:700;
+text-decoration:none;
+color:var(--color-foreground);
 }
 
 .header-menu{
-  display:flex;
-  gap:24px;
+display:flex;
+gap:24px;
 }
 
 .menu-link{
-  text-decoration:none;
-  font-size:0.95rem;
-  color:var(--color-foreground);
-  opacity:.9;
+text-decoration:none;
+font-size:0.95rem;
+color:var(--color-foreground);
+opacity:.85;
+position:relative;
 }
 
 .menu-link:hover{
-  opacity:1;
+opacity:1;
+}
+
+.menu-link.active{
+opacity:1;
+font-weight:600;
 }
 
 .header-icons{
-  display:flex;
-  align-items:center;
-  gap:18px;
+display:flex;
+align-items:center;
+gap:18px;
 }
 
 .header-icon{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:none;
-  border:none;
-  cursor:pointer;
-  color:var(--color-foreground);
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+background:none;
+border:none;
+cursor:pointer;
+color:var(--color-foreground);
 }
 
 .header-icon svg{
-  width:22px;
-  height:22px;
+width:22px;
+height:22px;
 }
 
 .cart-count{
-  position:absolute;
-  top:-6px;
-  right:-8px;
-  background:black;
-  color:white;
-  font-size:10px;
-  padding:2px 6px;
-  border-radius:10px;
+position:absolute;
+top:-6px;
+right:-8px;
+background:var(--color-accent);
+color:white;
+font-size:10px;
+padding:2px 6px;
+border-radius:10px;
+line-height:1;
 }
 
 /* mobile menu button */
 
 .menu-toggle{
-  display:none;
-  font-size:20px;
+display:none;
+font-size:20px;
 }
-
 
 /* responsive */
 
 @media(max-width:768px){
 
-  .header-menu{
-    display:none;
-  }
+.header-menu{
+display:none;
+}
 
-  .menu-toggle{
-    display:block;
-  }
+.menu-toggle{
+display:block;
+}
 
 }
 
 {% endstylesheet %}
 
-
-
 {% schema %}
 {
-  "name": "Header",
-  "settings": [
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Main menu"
-    },
-    {
-      "type": "link_list",
-      "id": "customer_account_menu",
-      "label": "Customer account menu",
-      "default": "customer-account-main-menu"
-    }
-  ]
+"name": "Header",
+"settings": [
+{
+"type": "link_list",
+"id": "menu",
+"label": "Main menu"
+},
+{
+"type": "link_list",
+"id": "customer_account_menu",
+"label": "Customer account menu",
+"default": "customer-account-main-menu"
+}
+]
 }
 {% endschema %}

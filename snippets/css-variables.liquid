@@ -1,28 +1,74 @@
 {% style %}
 
-  {% comment %}
-    Loads all font variations with display: swap
-  {% endcomment %}
+{% comment %}
+Load body font variations
+{% endcomment %}
 
-  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+{{ settings.type_primary_font | font_face: font_display: 'swap' }}
+{{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+{{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+{{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
 
-  :root {
+{% comment %}
+Load heading font variations
+{% endcomment %}
 
-    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
-    --font-primary--style: {{ settings.type_primary_font.style }};
-    --font-primary--weight: {{ settings.type_primary_font.weight }};
+{{ settings.type_heading_font | font_face: font_display: 'swap' }}
 
-    --page-width: {{ settings.max_page_width }}px;
-    --page-margin: {{ settings.min_page_margin }}px;
+:root {
 
-    --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
+/* ============================= */
+/* Typography */
+/* ============================= */
 
-    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+--font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
+--font-primary--style: {{ settings.type_primary_font.style }};
+--font-primary--weight: {{ settings.type_primary_font.weight }};
 
-  }
+--font-heading--family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+
+/* ============================= */
+/* Layout */
+/* ============================= */
+
+--page-width: {{ settings.max_page_width }};
+--page-margin: {{ settings.min_page_margin }}px;
+
+--logo-width: {{ settings.logo_width }}px;
+
+/* ============================= */
+/* Colors */
+/* ============================= */
+
+--color-background: {{ settings.background_color }};
+--color-foreground: {{ settings.foreground_color }};
+--color-secondary: {{ settings.secondary_color }};
+--color-accent: {{ settings.accent_color }};
+
+--color-button: {{ settings.button_color }};
+--color-button-text: {{ settings.button_text_color }};
+
+--color-sale-badge: {{ settings.sale_badge_color }};
+
+/* ============================= */
+/* Announcement Bar */
+/* ============================= */
+
+--announcement-bg: {{ settings.announcement_bg }};
+--announcement-text: {{ settings.announcement_text_color }};
+
+/* ============================= */
+/* Buttons */
+/* ============================= */
+
+--button-radius: {{ settings.button_corner_radius }}px;
+
+/* ============================= */
+/* Inputs */
+/* ============================= */
+
+--style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+
+}
 
 {% endstyle %}

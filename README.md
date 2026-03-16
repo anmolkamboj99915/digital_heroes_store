@@ -2,159 +2,242 @@
   <br>
     <img src="./assets/shoppy-x-ray.svg" alt="logo" width="200">
   <br>
-  Shopify Skeleton Theme
+  Digital Heroes Shopify Theme
 </h1>
 
-A minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.
-
 <p align="center">
-  <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-  <a href="./actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Shopify/skeleton-theme/actions/workflows/ci.yml/badge.svg"></a>
+A custom Shopify storefront theme built using the Shopify Skeleton Theme as a foundation.
 </p>
 
-## Getting started
+<p align="center">
+  <a href="./LICENSE.md">
+    <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
+  </a>
+  <img src="https://img.shields.io/badge/Shopify-Theme-blue">
+  <img src="https://img.shields.io/badge/Status-Development-orange">
+</p>
 
-### Prerequisites
+---
 
-Before starting, ensure you have the latest Shopify CLI installed:
+# 🛍 Project Overview
 
-- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) – helps you download, upload, preview themes, and streamline your workflows
+This repository contains the **Digital Heroes Shopify Theme**, developed as part of a Shopify theme development assignment.
 
-If you use VS Code:
+The theme is built using **Shopify's Skeleton Theme architecture** and extended with custom layout, styling, and storefront features.
 
-- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode) – provides syntax highlighting, linting, inline documentation, and auto-completion specifically designed for Liquid templates
+The goal of this project is to demonstrate:
 
-### Clone
+- Shopify theme development workflow
+- Clean modular architecture
+- Maintainable Liquid templates
+- Responsive storefront design
 
-Clone this repository using Git or Shopify CLI:
+---
+
+# 🚀 Technologies Used
+
+- Shopify **Liquid**
+- **HTML5**
+- **CSS3**
+- **JavaScript**
+- **JSON Templates**
+- **Shopify CLI**
+- **Git & GitHub**
+
+---
+
+# ⚙️ Getting Started
+
+## Prerequisites
+
+Before starting, install the following:
+
+- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli)
+- Node.js
+- Git
+
+If using VS Code:
+
+- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode)
+
+---
+
+# 📥 Clone the Repository
 
 ```bash
-git clone git@github.com:Shopify/skeleton-theme.git
-# or
-shopify theme init
+git clone https://github.com/YOUR-USERNAME/digital-heroes-store.git
+cd digital-heroes-store
 ```
 
-### Preview
+---
 
-Preview this theme using Shopify CLI:
+# ▶️ Start Development Server
+
+Run the Shopify development server:
 
 ```bash
-shopify theme dev
+shopify theme dev --store digital-heroes-test-assign.myshopify.com
 ```
 
-## Theme architecture
+Local preview:
 
-```bash
+```
+http://127.0.0.1:9292
+```
+
+---
+
+# 📂 Theme Architecture
+
+```
 .
-├── assets          # Stores static assets (CSS, JS, images, fonts, etc.)
-├── blocks          # Reusable, nestable, customizable UI components
-├── config          # Global theme settings and customization options
-├── layout          # Top-level wrappers for pages (layout templates)
-├── locales         # Translation files for theme internationalization
-├── sections        # Modular full-width page components
-├── snippets        # Reusable Liquid code or HTML fragments
-└── templates       # Templates combining sections to define page structures
+├── assets          # CSS, JS, images, icons
+├── blocks          # Reusable UI components
+├── config          # Theme configuration
+├── layout          # Global theme layout
+├── locales         # Translation files
+├── sections        # Modular page sections
+├── snippets        # Reusable Liquid components
+└── templates       # Page templates
 ```
 
-To learn more, refer to the [theme architecture documentation](https://shopify.dev/docs/storefronts/themes/architecture).
+Learn more about Shopify theme structure:
 
-### Templates
+https://shopify.dev/docs/storefronts/themes/architecture
 
-[Templates](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) control what's rendered on each type of page in a theme.
+---
 
-The Skeleton Theme scaffolds [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) to make it easy for merchants to customize their store.
+# 🧩 Theme Components
 
-None of the template types are required, and not all of them are included in the Skeleton Theme. Refer to the [template types reference](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) for a full list.
+## Templates
 
-### Sections
+Templates control how pages render in Shopify.
 
-[Sections](https://shopify.dev/docs/storefronts/themes/architecture/sections) are Liquid files that allow you to create reusable modules of content that can be customized by merchants. They can also include blocks which allow merchants to add, remove, and reorder content within a section.
+Examples included in this project:
 
-Sections are made customizable by including a `{% schema %}` in the body. For more information, refer to the [section schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema).
+```
+index.json
+product.json
+collection.json
+cart.json
+page.json
+search.json
+404.json
+```
 
-### Blocks
+These templates allow merchants to customize pages using Shopify's Theme Editor.
 
-[Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks) let developers create flexible layouts by breaking down sections into smaller, reusable pieces of Liquid. Each block has its own set of settings, and can be added, removed, and reordered within a section.
+---
 
-Blocks are made customizable by including a `{% schema %}` in the body. For more information, refer to the [block schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/schema).
+## Sections
 
-## Schemas
+Sections are reusable page components.
 
-When developing components defined by schema settings, we recommend these guidelines to simplify your code:
+Examples used in this theme:
 
-- **Single property settings**: For settings that correspond to a single CSS property, use CSS variables:
+- Header
+- Footer
+- Product section
+- Collection grid
+- Search page
+- Cart page
+- 404 page
 
-  ```liquid
-  <div class="collection" style="--gap: {{ block.settings.gap }}px">
-    ...
-  </div>
+Sections can be customized through **Shopify schema settings**.
 
-  {% stylesheet %}
-    .collection {
-      gap: var(--gap);
-    }
-  {% endstylesheet %}
+---
 
-  {% schema %}
-  {
-    "settings": [{
-      "type": "range",
-      "label": "gap",
-      "id": "gap",
-      "min": 0,
-      "max": 100,
-      "unit": "px",
-      "default": 0,
-    }]
-  }
-  {% endschema %}
-  ```
+## Blocks
 
-- **Multiple property settings**: For settings that control multiple CSS properties, use CSS classes:
+Blocks allow flexible layouts inside sections.
 
-  ```liquid
-  <div class="collection {{ block.settings.layout }}">
-    ...
-  </div>
+They can be:
 
-  {% stylesheet %}
-    .collection--full-width {
-      /* multiple styles */
-    }
-    .collection--narrow {
-      /* multiple styles */
-    }
-  {% endstylesheet %}
+- Added
+- Removed
+- Reordered
 
-  {% schema %}
-  {
-    "settings": [{
-      "type": "select",
-      "id": "layout",
-      "label": "layout",
-      "values": [
-        { "value": "collection--full-width", "label": "t:options.full" },
-        { "value": "collection--narrow", "label": "t:options.narrow" }
-      ]
-    }]
-  }
-  {% endschema %}
-  ```
+Directly from the Shopify Theme Editor.
 
-## CSS & JavaScript
+---
 
-For CSS and JavaScript, we recommend using the [`{% stylesheet %}`](https://shopify.dev/docs/api/liquid/tags#stylesheet) and [`{% javascript %}`](https://shopify.dev/docs/api/liquid/tags/javascript) tags. They can be included multiple times, but the code will only appear once.
+# 🎨 Styling System
 
-### `critical.css`
+The theme uses a **centralized styling structure**.
 
-The Skeleton Theme explicitly separates essential CSS necessary for every page into a dedicated `critical.css` file.
+Main stylesheet:
 
-## Contributing
+```
+assets/critical.css
+```
 
-We're excited for your contributions to the Skeleton Theme! This repository aims to remain as lean, lightweight, and fundamental as possible, and we kindly ask your contributions to align with this intention.
+This file contains:
 
-Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our process, guidelines, and recommendations.
+- CSS reset
+- typography
+- layout system
+- responsive utilities
+- product card styling
+- mobile navigation
+- announcement bar
+- sticky add-to-cart
 
-## License
+---
 
-Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
+# 📱 Responsive Design
+
+Responsive breakpoints are implemented for:
+
+- Desktop
+- Tablet
+- Mobile
+
+Grid utilities:
+
+```
+.grid-2
+.grid-3
+.grid-4
+```
+
+---
+
+# 🧪 Development Workflow
+
+Typical development process:
+
+```
+Edit theme files
+↓
+Shopify CLI hot reload
+↓
+Preview in browser
+↓
+Commit changes
+↓
+Push to GitHub
+```
+
+---
+
+# 📜 License
+
+This project is based on the **Shopify Skeleton Theme** and is licensed under the **MIT License**.
+
+See:
+
+```
+LICENSE.md
+```
+
+---
+
+# 👨‍💻 Author
+
+**Anmol**
+
+Shopify Theme Developer
+
+Project created for **Digital Heroes Shopify Store Assignment**
+
+---

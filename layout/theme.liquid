@@ -1,116 +1,130 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code | default: 'en' }}" dir="ltr">
-  <head>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+<head>
 
-    <title>
-      {{ page_title }}
-      {% if current_tags %} – {{ current_tags | join: ', ' }}{% endif %}
-      {% if current_page != 1 %} – Page {{ current_page }}{% endif %}
-      – {{ shop.name }}
-    </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <meta name="description" content="{{ page_description | escape }}">
+<title>
+{{ page_title }}
+{% if current_tags %} – {{ current_tags | join: ', ' }}{% endif %}
+{% if current_page != 1 %} – Page {{ current_page }}{% endif %}
+– {{ shop.name }}
+</title>
 
-    {% render 'css-variables' %}
+<meta name="description" content="{{ page_description | default: shop.description | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
 
-    {% unless settings.type_primary_font.system? %}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {% endunless %}
+{% render 'css-variables' %}
 
-    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+{% unless settings.type_primary_font.system? %}
+<link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+{{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+{% endunless %}
 
-    {% render 'meta-tags' %}
+{{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
 
-    {% if settings.favicon != blank %}
-      <link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
-    {% endif %}
+{% render 'meta-tags' %}
 
-    {{ content_for_header }}
+{% if settings.favicon != blank %}
+<link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+{% endif %}
 
-  </head>
+{{ content_for_header }}
 
-  <body class="template-{{ template.name }}">
-
-    <!-- Accessibility Skip Link -->
-    <a class="skip-to-content-link" href="#MainContent">
-      Skip to content
-    </a>
+</head>
 
 
-    <!-- Announcement Bar -->
-    {% if settings.announcement_text != blank %}
-      <div class="announcement-bar">
-        <div class="announcement-bar-inner">
-          <p>{{ settings.announcement_text }}</p>
-        </div>
-      </div>
-    {% endif %}
+<body class="template-{{ template.name }}">
+
+<!-- Accessibility Skip Link -->
+<a class="skip-to-content-link" href="#MainContent">
+Skip to content
+</a>
 
 
-    <!-- Header -->
-    {% sections 'header-group' %}
+<!-- Announcement Bar Section -->
+{% section 'announcement-bar' %}
 
 
-    <!-- Mobile Menu Drawer -->
-    <div id="MobileMenu" class="mobile-menu">
-      <div class="mobile-menu-inner">
-
-        <button class="mobile-menu-close" aria-label="Close Menu">
-          ×
-        </button>
-
-        {% if linklists.main-menu.links.size > 0 %}
-          <nav class="mobile-nav">
-            {% for link in linklists.main-menu.links %}
-              <a href="{{ link.url }}" class="mobile-nav-link">
-                {{ link.title }}
-              </a>
-            {% endfor %}
-          </nav>
-        {% endif %}
-
-      </div>
-    </div>
+<!-- Header -->
+{% sections 'header-group' %}
 
 
-    <!-- Main Page Content -->
-    <main id="MainContent" role="main" tabindex="-1">
-      {{ content_for_layout }}
-    </main>
+<!-- Mobile Menu Drawer -->
+<div id="MobileMenu" class="mobile-menu" aria-hidden="true">
+
+<div class="mobile-menu-inner">
+
+<button class="mobile-menu-close" aria-label="Close Menu">
+×
+</button>
+
+{% if linklists.main-menu != blank and linklists.main-menu.links.size > 0 %}
+
+<nav class="mobile-nav">
+
+{% for link in linklists.main-menu.links %}
+
+<a href="{{ link.url }}" class="mobile-nav-link">
+{{ link.title }}
+</a>
+
+{% endfor %}
+
+</nav>
+
+{% endif %}
+
+</div>
+
+</div>
 
 
-    <!-- Footer -->
-    {% sections 'footer-group' %}
+<!-- Main Page Content -->
+<main id="MainContent" role="main" tabindex="-1">
+
+{{ content_for_layout }}
+
+</main>
 
 
-    <!-- Minimal JS for mobile menu -->
-    <script>
+<!-- Footer -->
+{% sections 'footer-group' %}
 
-      document.addEventListener("DOMContentLoaded", function(){
 
-        const menuButton = document.querySelector(".menu-toggle");
-        const mobileMenu = document.getElementById("MobileMenu");
-        const closeButton = document.querySelector(".mobile-menu-close");
+<!-- Theme JS -->
+{{ 'theme.js' | asset_url | script_tag }}
 
-        if(menuButton){
-          menuButton.addEventListener("click", function(){
-            mobileMenu.classList.add("active");
-          });
-        }
 
-        if(closeButton){
-          closeButton.addEventListener("click", function(){
-            mobileMenu.classList.remove("active");
-          });
-        }
+<!-- Mobile Menu Script -->
+<script>
 
-      });
+document.addEventListener("DOMContentLoaded", function(){
 
-    </script>
+const menuButton = document.querySelector(".menu-toggle");
+const mobileMenu = document.getElementById("MobileMenu");
+const closeButton = document.querySelector(".mobile-menu-close");
 
-  </body>
+if(menuButton){
+menuButton.addEventListener("click", function(){
+mobileMenu.classList.add("active");
+mobileMenu.setAttribute("aria-hidden","false");
+});
+}
+
+if(closeButton){
+closeButton.addEventListener("click", function(){
+mobileMenu.classList.remove("active");
+mobileMenu.setAttribute("aria-hidden","true");
+});
+}
+
+});
+
+</script>
+
+</body>
+
 </html>

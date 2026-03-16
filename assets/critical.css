@@ -1,6 +1,6 @@
 /** Critical CSS for the theme. This file is included on every page. */
 
-/* Reset styles inspired by https://www.joshwcomeau.com/css/custom-css-reset/ */
+/* Reset styles */
 
 * {
 	box-sizing: border-box;
@@ -12,6 +12,9 @@ body {
 	flex-direction: column;
 	margin: 0;
 	min-height: 100svh;
+	font-family: var(--font-primary--family);
+	background-color: var(--color-background);
+	color: var(--color-foreground);
 }
 
 html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
@@ -55,18 +58,14 @@ dialog {
 .skip-to-content-link:focus {
 	left: 10px;
 	top: 10px;
-	background: black;
-	color: white;
+	background: var(--color-foreground);
+	color: var(--color-background);
 	padding: 8px 12px;
 	z-index: 1000;
 	border-radius: 4px;
 }
 
 /* Text handling */
-
-p {
-	overflow-wrap: anywhere;
-}
 
 p,
 h1,
@@ -76,6 +75,11 @@ h4,
 h5,
 h6 {
 	overflow-wrap: break-word;
+}
+
+p {
+	line-height: 1.6;
+	opacity: 0.9;
 }
 
 p:empty {
@@ -92,22 +96,11 @@ p:empty {
 	margin-block-end: 0;
 }
 
-/** Theme styles below */
-
-body {
-	font-family: var(--font-primary--family);
-	background-color: var(--color-background);
-	color: var(--color-foreground);
-}
-
 /* ------------------------------------------------ */
 /* SECTION LAYOUT UTILITIES */
 /* ------------------------------------------------ */
 
 .shopify-section {
-	--page-width: 1200px;
-	--page-margin: 20px;
-
 	--content-width: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
 	--content-margin: minmax(var(--page-margin), 1fr);
 	--content-grid: var(--content-margin) var(--content-width) var(--content-margin);
@@ -119,13 +112,9 @@ body {
 	padding: 60px 0;
 }
 
-/* Child elements constrained to central column */
-
 .shopify-section > * {
 	grid-column: 2;
 }
-
-/* Full width section */
 
 .shopify-section > .full-width {
 	grid-column: 1 / -1;
@@ -150,19 +139,14 @@ h3 {
 	font-weight: 600;
 }
 
-p {
-	line-height: 1.6;
-	opacity: 0.9;
-}
-
 /* ------------------------------------------------ */
 /* CONTAINER SYSTEM */
 /* ------------------------------------------------ */
 
 .container {
-	max-width: 1200px;
+	max-width: var(--page-width);
 	margin: auto;
-	padding: 0 20px;
+	padding: 0 var(--page-margin);
 }
 
 /* ------------------------------------------------ */
@@ -172,15 +156,15 @@ p {
 .btn {
 	display: inline-block;
 	padding: 14px 28px;
-	border-radius: 6px;
+	border-radius: var(--button-radius);
 	text-decoration: none;
 	font-weight: 600;
 	transition: opacity 0.2s ease;
 }
 
 .btn-primary {
-	background: black;
-	color: white;
+	background: var(--color-button);
+	color: var(--color-button-text);
 }
 
 .btn-primary:hover {
@@ -264,51 +248,25 @@ p {
 }
 
 /* ------------------------------------------------ */
-/* RESPONSIVE SYSTEM */
+/* ANNOUNCEMENT BAR */
 /* ------------------------------------------------ */
 
-@media (max-width: 900px) {
-	.grid-4 {
-		grid-template-columns: repeat(2, 1fr);
-	}
-
-	.grid-3 {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media (max-width: 600px) {
-	.grid-2,
-	.grid-3,
-	.grid-4 {
-		grid-template-columns: 1fr;
-	}
-
-	h1 {
-		font-size: 2rem;
-	}
-}
-
-/* ================================================= */
-/* ANNOUNCEMENT BAR */
-/* ================================================= */
-
 .announcement-bar {
-	background: var(--color-foreground);
-	color: white;
+	background: var(--announcement-bg);
+	color: var(--announcement-text);
 	text-align: center;
 	font-size: 0.85rem;
 	padding: 8px 10px;
 }
 
 .announcement-bar-inner {
-	max-width: 1200px;
+	max-width: var(--page-width);
 	margin: auto;
 }
 
-/* ================================================= */
-/* HEADER IMPROVEMENTS */
-/* ================================================= */
+/* ------------------------------------------------ */
+/* HEADER */
+/* ------------------------------------------------ */
 
 .site-header {
 	position: sticky;
@@ -317,14 +275,14 @@ p {
 	background: var(--color-background);
 }
 
-/* ================================================= */
+/* ------------------------------------------------ */
 /* MOBILE MENU */
-/* ================================================= */
+/* ------------------------------------------------ */
 
 .mobile-menu {
 	position: fixed;
 	inset: 0;
-	background: white;
+	background: var(--color-background);
 	z-index: 100;
 	transform: translateX(-100%);
 	transition: transform 0.3s ease;
@@ -359,9 +317,9 @@ p {
 	color: var(--color-foreground);
 }
 
-/* ================================================= */
-/* PRODUCT PAGE IMPROVEMENTS */
-/* ================================================= */
+/* ------------------------------------------------ */
+/* PRODUCT PAGE */
+/* ------------------------------------------------ */
 
 .product-page {
 	margin-top: 40px;
@@ -376,9 +334,9 @@ p {
 	color: var(--color-foreground);
 }
 
-/* ================================================= */
+/* ------------------------------------------------ */
 /* TRUST BADGES */
-/* ================================================= */
+/* ------------------------------------------------ */
 
 .trust-badges {
 	margin-top: 20px;
@@ -395,17 +353,17 @@ p {
 	gap: 6px;
 }
 
-/* ================================================= */
+/* ------------------------------------------------ */
 /* STICKY ADD TO CART */
-/* ================================================= */
+/* ------------------------------------------------ */
 
 .sticky-add-to-cart {
 	position: fixed;
 	bottom: 0;
 	left: 0;
 	right: 0;
-	background: white;
-	border-top: 1px solid #eee;
+	background: var(--color-background);
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
 	padding: 12px 20px;
 	display: flex;
 	justify-content: space-between;
@@ -414,18 +372,18 @@ p {
 }
 
 .sticky-add-to-cart button {
-	background: black;
-	color: white;
+	background: var(--color-button);
+	color: var(--color-button-text);
 	border: none;
 	padding: 12px 20px;
-	border-radius: 6px;
+	border-radius: var(--button-radius);
 	font-weight: 600;
 	cursor: pointer;
 }
 
-/* ================================================= */
+/* ------------------------------------------------ */
 /* COLLECTION CARDS */
-/* ================================================= */
+/* ------------------------------------------------ */
 
 .collection-card {
 	border-radius: 10px;
@@ -441,36 +399,50 @@ p {
 	transform: scale(1.05);
 }
 
-/* ================================================= */
+/* ------------------------------------------------ */
 /* TESTIMONIALS */
-/* ================================================= */
+/* ------------------------------------------------ */
 
 .testimonial-card {
 	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
 }
 
-/* ================================================= */
+/* ------------------------------------------------ */
 /* NEWSLETTER */
-/* ================================================= */
+/* ------------------------------------------------ */
 
 .newsletter {
-	border-top: 1px solid #eee;
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-/* ================================================= */
-/* RESPONSIVE IMPROVEMENTS */
-/* ================================================= */
+/* ------------------------------------------------ */
+/* RESPONSIVE */
+/* ------------------------------------------------ */
 
-@media (max-width: 768px) {
-	.site-header {
-		padding: 10px 0;
+@media (max-width: 900px) {
+	.grid-4 {
+		grid-template-columns: repeat(2, 1fr);
 	}
 
-	.product-page {
+	.grid-3 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+	.grid-2,
+	.grid-3,
+	.grid-4 {
 		grid-template-columns: 1fr;
 	}
 
-	.hero-heading {
+	h1 {
 		font-size: 2rem;
+	}
+}
+
+@media (max-width: 768px) {
+	.product-page {
+		grid-template-columns: 1fr;
 	}
 }

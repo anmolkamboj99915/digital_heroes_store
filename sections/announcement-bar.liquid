@@ -1,0 +1,49 @@
+{% if settings.enable_announcement and settings.announcement_text != blank %}
+
+<div class="announcement-bar">
+
+  <div class="announcement-container">
+
+```
+<p class="announcement-text">
+  {{ settings.announcement_text }}
+</p>
+```
+
+  </div>
+
+</div>
+
+{% endif %}
+
+{% stylesheet %}
+
+.announcement-bar{
+background:var(--announcement-bg);
+color:var(--announcement-text);
+font-size:.85rem;
+}
+
+.announcement-container{
+max-width:var(--page-width);
+margin:auto;
+padding:8px 20px;
+text-align:center;
+}
+
+.announcement-text{
+margin:0;
+letter-spacing:.02em;
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+"name": "Announcement bar",
+"settings": [],
+"enabled_on": {
+"groups": ["header"]
+}
+}
+{% endschema %}

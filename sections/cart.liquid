@@ -1,67 +1,300 @@
 {% comment %}
-  This section is used in the cart template to render /cart page with an
-  overview of the items in customer's cart.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
+Cart page layout
 {% endcomment %}
 
-<h1>{{ 'cart.title' | t }}</h1>
+<div class="cart-page container">
 
-<form action="{{ routes.cart_url }}" method="post">
+  <h1 class="cart-title">
+    {{ 'cart.title' | t }}
+  </h1>
 
-  <table>
+{% if cart.item_count > 0 %}
 
-    {% for item in cart.items %}
+  <form action="{{ routes.cart_url }}" method="post">
 
-      <tr>
+```
+<div class="cart-items">
 
-        <td>
-          {% if item.image %}
-            {% render 'image', image: item.image, url: item.url %}
-          {% endif %}
-        </td>
+  {% for item in cart.items %}
 
-        <td>
-          <p>
-            <a href="{{ item.url }}">
-              {{ item.product.title }}
-            </a>
-          </p>
+  <div class="cart-item">
 
-          {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-        </td>
+    <div class="cart-item-image">
 
-        <td>
-          <input
-            type="number"
-            name="updates[]"
-            value="{{ item.quantity }}"
-            min="0"
-          >
+      {% if item.image %}
+        {{ item.image
+          | image_url: width: 300
+          | image_tag:
+            widths: '120,200,300',
+            alt: item.product.title,
+            loading: 'lazy'
+        }}
+      {% endif %}
 
-          <input
-            type="submit"
-            value="{{ 'cart.update' | t }}"
-          >
-        </td>
+    </div>
 
-      </tr>
 
-    {% endfor %}
+    <div class="cart-item-details">
 
-  </table>
+      <a href="{{ item.url }}" class="cart-item-title">
+        {{ item.product.title }}
+      </a>
 
-  <input
-    type="submit"
-    name="checkout"
-    value="{{ 'cart.checkout' | t }}"
-  >
+      <p class="cart-item-price">
+        {{ item.final_price | money }}
+      </p>
 
-</form>
+      <a href="{{ item.url_to_remove }}" class="cart-remove">
+        {{ 'cart.remove' | t }}
+      </a>
+
+    </div>
+
+
+    <div class="cart-item-quantity">
+
+      <input
+        type="number"
+        name="updates[]"
+        value="{{ item.quantity }}"
+        min="0"
+        class="cart-quantity-input"
+      >
+
+    </div>
+
+  </div>
+
+  {% endfor %}
+
+</div>
+
+
+
+<div class="cart-summary">
+
+  <div class="cart-subtotal">
+
+    <span>Subtotal</span>
+
+    <strong>
+      {{ cart.total_price | money }}
+    </strong>
+
+  </div>
+
+  <div class="cart-actions">
+
+    <button
+      type="submit"
+      name="update"
+      class="cart-update"
+    >
+      {{ 'cart.update' | t }}
+    </button>
+
+    <button
+      type="submit"
+      name="checkout"
+      class="cart-checkout"
+    >
+      {{ 'cart.checkout' | t }}
+    </button>
+
+  </div>
+
+</div>
+```
+
+  </form>
+
+{% else %}
+
+  <div class="cart-empty">
+
+```
+<p>Your cart is currently empty.</p>
+
+<a href="{{ routes.all_products_collection_url }}" class="continue-shopping">
+  Continue Shopping
+</a>
+```
+
+  </div>
+
+{% endif %}
+
+</div>
+
+{% stylesheet %}
+
+.container{
+max-width:var(--page-width);
+margin:auto;
+padding:0 20px;
+}
+
+/* title */
+
+.cart-title{
+font-size:2rem;
+font-weight:700;
+margin:40px 0;
+font-family:var(--font-heading--family);
+}
+
+/* items */
+
+.cart-items{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.cart-item{
+display:grid;
+grid-template-columns:90px 1fr 100px;
+gap:20px;
+align-items:center;
+border-bottom:1px solid rgba(0,0,0,.08);
+padding-bottom:20px;
+}
+
+/* image */
+
+.cart-item-image img{
+width:100%;
+border-radius:6px;
+}
+
+/* details */
+
+.cart-item-title{
+font-weight:600;
+text-decoration:none;
+color:var(--color-foreground);
+display:block;
+margin-bottom:6px;
+}
+
+.cart-item-price{
+font-weight:600;
+margin-bottom:6px;
+}
+
+.cart-remove{
+font-size:.85rem;
+opacity:.7;
+text-decoration:none;
+}
+
+.cart-remove:hover{
+opacity:1;
+}
+
+/* quantity */
+
+.cart-item-quantity{
+text-align:right;
+}
+
+.cart-quantity-input{
+width:70px;
+padding:8px;
+border-radius:var(--style-border-radius-inputs);
+}
+
+/* summary */
+
+.cart-summary{
+margin-top:40px;
+display:flex;
+flex-direction:column;
+gap:20px;
+align-items:flex-end;
+}
+
+.cart-subtotal{
+display:flex;
+gap:20px;
+font-size:1.2rem;
+}
+
+.cart-actions{
+display:flex;
+gap:12px;
+}
+
+/* buttons */
+
+.cart-update{
+padding:10px 18px;
+border:1px solid rgba(0,0,0,.15);
+background:white;
+cursor:pointer;
+border-radius:var(--button-radius);
+}
+
+.cart-checkout{
+padding:12px 22px;
+background:var(--color-button);
+color:var(--color-button-text);
+border:none;
+cursor:pointer;
+border-radius:var(--button-radius);
+font-weight:600;
+}
+
+.cart-checkout:hover{
+opacity:.9;
+}
+
+/* empty cart */
+
+.cart-empty{
+text-align:center;
+margin:80px 0;
+}
+
+.continue-shopping{
+display:inline-block;
+margin-top:20px;
+padding:12px 22px;
+background:var(--color-button);
+color:var(--color-button-text);
+text-decoration:none;
+border-radius:var(--button-radius);
+}
+
+/* responsive */
+
+@media(max-width:768px){
+
+.cart-item{
+grid-template-columns:70px 1fr;
+grid-template-rows:auto auto;
+}
+
+.cart-item-quantity{
+grid-column:1/-1;
+text-align:left;
+}
+
+.cart-summary{
+align-items:stretch;
+}
+
+.cart-actions{
+flex-direction:column;
+}
+
+}
+
+{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.cart",
-  "settings": []
+"name": "Cart page",
+"settings": []
 }
 {% endschema %}

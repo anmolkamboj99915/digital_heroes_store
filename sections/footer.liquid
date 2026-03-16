@@ -2,163 +2,310 @@
 
   <div class="footer-container">
 
+```
+<!-- Brand -->
+<div class="footer-brand">
 
-    <div class="footer-brand">
+  <div class="footer-logo">
 
-      <h3 class="footer-logo">
-        <a href="{{ routes.root_url }}">
-          {{ shop.name }}
-        </a>
-      </h3>
+    <a href="{{ routes.root_url }}">
 
-      <p class="footer-description">
-        Premium products designed to improve everyday life.
-        Quality, comfort and performance you can trust.
-      </p>
-
-    </div>
-
-
-
-    <div class="footer-links">
-
-      {% if section.settings.menu != blank %}
-        {% for link in section.settings.menu.links %}
-          <a href="{{ link.url }}" class="footer-link">
-            {{ link.title }}
-          </a>
-        {% endfor %}
+      {% if settings.logo != blank %}
+        {{ settings.logo
+          | image_url: width: settings.logo_width
+          | image_tag:
+            alt: shop.name,
+            loading: 'lazy'
+        }}
+      {% else %}
+        {{ shop.name }}
       {% endif %}
 
-    </div>
-
-
-
-    {% if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 %}
-    <div class="footer-payments">
-
-      {% for type in shop.enabled_payment_types %}
-        {{ type | payment_type_svg_tag }}
-      {% endfor %}
-
-    </div>
-    {% endif %}
+    </a>
 
   </div>
 
+  {% if settings.brand_description != blank %}
+  <p class="footer-description">
+    {{ settings.brand_description }}
+  </p>
+  {% endif %}
 
+</div>
+
+
+<!-- Footer Links -->
+<nav class="footer-links" aria-label="Footer navigation">
+
+  {% if section.settings.menu != blank %}
+    {% for link in section.settings.menu.links %}
+
+      <a href="{{ link.url }}" class="footer-link">
+        {{ link.title }}
+      </a>
+
+    {% endfor %}
+  {% endif %}
+
+</nav>
+
+
+<!-- Newsletter -->
+{% if settings.enable_newsletter %}
+
+<div class="footer-newsletter">
+
+  <h4 class="footer-heading">
+    Subscribe to our newsletter
+  </h4>
+
+  <p class="newsletter-text">
+    Get updates about new products and special offers.
+  </p>
+
+  <form method="post" action="/contact#contact_form" class="newsletter-form">
+
+    <input type="hidden" name="form_type" value="customer">
+
+    <input
+      type="email"
+      name="contact[email]"
+      placeholder="Your email address"
+      required
+      class="newsletter-input"
+    >
+
+    <button type="submit" class="newsletter-button">
+      Subscribe
+    </button>
+
+  </form>
+
+</div>
+
+{% endif %}
+
+
+<!-- Social Links -->
+<div class="footer-social">
+
+  {% if settings.facebook != blank %}
+    <a href="{{ settings.facebook }}" aria-label="Facebook" target="_blank" rel="noopener">
+      Facebook
+    </a>
+  {% endif %}
+
+  {% if settings.instagram != blank %}
+    <a href="{{ settings.instagram }}" aria-label="Instagram" target="_blank" rel="noopener">
+      Instagram
+    </a>
+  {% endif %}
+
+  {% if settings.twitter != blank %}
+    <a href="{{ settings.twitter }}" aria-label="Twitter" target="_blank" rel="noopener">
+      Twitter
+    </a>
+  {% endif %}
+
+  {% if settings.youtube != blank %}
+    <a href="{{ settings.youtube }}" aria-label="YouTube" target="_blank" rel="noopener">
+      YouTube
+    </a>
+  {% endif %}
+
+</div>
+
+
+<!-- Payment Icons -->
+{% if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 %}
+
+<div class="footer-payments">
+
+  {% for type in shop.enabled_payment_types %}
+    {{ type | payment_type_svg_tag }}
+  {% endfor %}
+
+</div>
+
+{% endif %}
+```
+
+  </div>
+
+  <!-- Footer Bottom -->
 
   <div class="footer-bottom">
 
-    <p class="footer-copyright">
+```
+<p class="footer-copyright">
 
-      &copy; {{ 'now' | date: '%Y' }}
-      {{ shop.name | link_to: routes.root_url }}
+  &copy; {{ 'now' | date: '%Y' }}
+  {{ shop.name | link_to: routes.root_url }}
 
-    </p>
+  • Powered by Shopify
+
+</p>
+```
 
   </div>
 
 </footer>
 
-
-
 {% stylesheet %}
 
 .site-footer{
-  margin-top:80px;
-  background:#f7f7f7;
-  padding:50px 20px 20px;
+margin-top:80px;
+background:var(--color-secondary);
+padding:60px 20px 30px;
 }
 
 .footer-container{
-  max-width:1200px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  gap:40px;
-  align-items:start;
+max-width:var(--page-width);
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+align-items:start;
+}
+
+.footer-logo img{
+width:var(--logo-width);
+height:auto;
 }
 
 .footer-logo a{
-  text-decoration:none;
-  font-size:1.4rem;
-  font-weight:700;
-  color:var(--color-foreground);
+text-decoration:none;
+font-size:1.4rem;
+font-weight:700;
+color:var(--color-foreground);
 }
 
 .footer-description{
-  margin-top:12px;
-  opacity:.75;
-  max-width:280px;
+margin-top:12px;
+opacity:.75;
+max-width:280px;
+line-height:1.6;
 }
 
 .footer-links{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+display:flex;
+flex-direction:column;
+gap:10px;
 }
 
 .footer-link{
-  text-decoration:none;
-  color:var(--color-foreground);
-  font-size:.9rem;
-  opacity:.9;
+text-decoration:none;
+color:var(--color-foreground);
+font-size:.9rem;
+opacity:.85;
 }
 
 .footer-link:hover{
-  opacity:1;
+opacity:1;
+}
+
+.footer-social{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.footer-social a{
+text-decoration:none;
+color:var(--color-foreground);
+font-size:.9rem;
+opacity:.85;
+}
+
+.footer-social a:hover{
+opacity:1;
+}
+
+.footer-heading{
+font-size:1rem;
+margin-bottom:10px;
+}
+
+.newsletter-text{
+font-size:.9rem;
+opacity:.75;
+margin-bottom:12px;
+}
+
+.newsletter-form{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.newsletter-input{
+flex:1;
+min-width:160px;
+padding:10px;
+border-radius:var(--style-border-radius-inputs);
+border:1px solid rgba(0,0,0,.1);
+}
+
+.newsletter-button{
+background:var(--color-button);
+color:var(--color-button-text);
+border:none;
+padding:10px 16px;
+border-radius:var(--button-radius);
+cursor:pointer;
 }
 
 .footer-payments{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
 }
 
 .footer-payments svg{
-  height:26px;
+height:26px;
 }
 
 .footer-bottom{
-  margin-top:40px;
-  text-align:center;
-  font-size:.85rem;
-  opacity:.7;
+margin-top:40px;
+text-align:center;
+font-size:.85rem;
+opacity:.7;
 }
 
 @media(max-width:900px){
 
 .footer-container{
-  grid-template-columns:1fr;
-  text-align:center;
+grid-template-columns:1fr;
+text-align:center;
 }
 
 .footer-description{
-  margin:auto;
+margin:auto;
+}
+
+.newsletter-form{
+justify-content:center;
 }
 
 }
 
 {% endstylesheet %}
 
-
-
 {% schema %}
 {
-  "name": "Footer",
-  "settings": [
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Footer menu"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_payment_icons",
-      "label": "Show payment icons",
-      "default": true
-    }
-  ]
+"name": "Footer",
+"settings": [
+{
+"type": "link_list",
+"id": "menu",
+"label": "Footer menu"
+},
+{
+"type": "checkbox",
+"id": "show_payment_icons",
+"label": "Show payment icons",
+"default": true
+}
+]
 }
 {% endschema %}

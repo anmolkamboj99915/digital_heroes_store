@@ -1,62 +1,68 @@
 {% doc %}
-  Renders a responsive image that might be wrapped in a link.
+Renders a responsive image that might be wrapped in a link.
 
-  When `width`, `height` and `crop` are provided, the image will be rendered
-  with a fixed aspect ratio.
+When `width`, `height` and `crop` are provided, the image will be rendered
+with a fixed aspect ratio.
 
-  @param {image} image - The image to be rendered
-  @param {string} [url] - An optional destination URL for the image
-  @param {string} [class] - Optional class to be added to the image wrapper
-  @param {number} [width] - The highest resolution width of the image
-  @param {number} [height] - The highest resolution height of the image
-  @param {string} [crop] - The crop position of the image
+@param {image} image - The image to be rendered
+@param {string} [url] - An optional destination URL for the image
+@param {string} [class] - Optional class to be added to the image wrapper
+@param {number} [width] - The highest resolution width of the image
+@param {number} [height] - The highest resolution height of the image
+@param {string} [crop] - The crop position of the image
 {% enddoc %}
 
 {% liquid
+
+if image
   unless height
     assign width = width | default: image.width
   endunless
+endif
 
-  if url
-    assign wrapper = 'a'
-  else
-    assign wrapper = 'div'
-  endif
+if url and url != blank
+  assign wrapper = 'a'
+else
+  assign wrapper = 'div'
+endif
+
 %}
 
 {% if image %}
 
 <{{ wrapper }}
-  class="image{% if class %} {{ class }}{% endif %}"
-  {% if url %}
-    href="{{ url }}"
-  {% endif %}
+class="image{% if class %} {{ class }}{% endif %}"
+{% if url and url != blank %}
+href="{{ url }}"
+aria-label="{{ image.alt | default: shop.name }}"
+{% endif %}
 >
 
-  {{ image
-    | image_url: width: width, height: height, crop: crop
-    | image_tag:
-      alt: image.alt | default: shop.name,
-      loading: 'lazy' }}
+{{ image
+| image_url: width: width, height: height, crop: crop
+| image_tag:
+alt: (image.alt | default: shop.name),
+loading: 'lazy',
+decoding: 'async'
+}}
 
 </{{ wrapper }}>
 
 {% endif %}
 
-
 {% stylesheet %}
 
 .image{
-  display:block;
-  position:relative;
-  overflow:hidden;
-  width:100%;
-  height:auto;
+display:block;
+position:relative;
+overflow:hidden;
+width:100%;
+height:auto;
 }
 
 .image > img{
-  width:100%;
-  height:auto;
+width:100%;
+height:auto;
 }
 
 {% endstylesheet %}

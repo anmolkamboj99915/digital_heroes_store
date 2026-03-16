@@ -1,148 +1,277 @@
 {% comment %}
-  Collection page layout
+Collection page layout
 {% endcomment %}
 
-<div class="collection-page">
+<div class="collection-page container">
 
   <header class="collection-header">
 
-    <h1 class="collection-title">
-      {{ collection.title }}
-    </h1>
+```
+<h1 class="collection-title">
+  {{ collection.title }}
+</h1>
 
-    {% if collection.description != blank %}
-      <div class="collection-description">
-        {{ collection.description }}
-      </div>
-    {% endif %}
+{% if collection.description != blank %}
+  <div class="collection-description">
+    {{ collection.description }}
+  </div>
+{% endif %}
+```
 
   </header>
 
-
   <div class="collection-products">
 
-    {% paginate collection.products by 12 %}
+```
+{% paginate collection.products by 12 %}
 
-      {% for product in collection.products %}
+  {% for product in collection.products %}
 
-        <div class="product-card">
+    <div class="product-card">
 
-          <a href="{{ product.url }}" class="product-card-image">
+      <a href="{{ product.url }}" class="product-card-image">
 
-            {% if product.featured_image %}
-              {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title }}
-            {% endif %}
+        {% if product.featured_image %}
+          {{ product.featured_image
+            | image_url: width: 800
+            | image_tag:
+              widths: '300,400,600,800',
+              alt: product.title,
+              class: 'primary-image',
+              loading: 'lazy'
+          }}
+        {% endif %}
 
+        {% if product.images.size > 1 %}
+          {{ product.images[1]
+            | image_url: width: 800
+            | image_tag:
+              widths: '300,400,600,800',
+              alt: product.title,
+              class: 'secondary-image',
+              loading: 'lazy'
+          }}
+        {% endif %}
+
+        {% if product.compare_at_price > product.price %}
+          <span class="sale-badge">
+            Sale
+          </span>
+        {% endif %}
+
+      </a>
+
+
+      <div class="product-card-content">
+
+        <h3 class="product-card-title">
+          <a href="{{ product.url }}">
+            {{ product.title }}
           </a>
+        </h3>
 
 
-          <div class="product-card-content">
+        <div class="product-card-price">
 
-            <h3 class="product-card-title">
-              <a href="{{ product.url }}">
-                {{ product.title }}
-              </a>
-            </h3>
+          <span class="price">
+            {{ product.price | money }}
+          </span>
 
-            <p class="product-card-price">
-              {{ product.price | money_with_currency }}
-            </p>
-
-          </div>
+          {% if product.compare_at_price > product.price %}
+            <span class="compare">
+              {{ product.compare_at_price | money }}
+            </span>
+          {% endif %}
 
         </div>
 
-      {% endfor %}
+      </div>
+
+    </div>
+
+  {% endfor %}
 
 
-      {% if paginate.pages > 1 %}
-        <div class="collection-pagination">
-          {{ paginate | default_pagination }}
-        </div>
-      {% endif %}
+  {% if paginate.pages > 1 %}
 
-    {% endpaginate %}
+    <div class="collection-pagination">
+      {{ paginate | default_pagination }}
+    </div>
+
+  {% endif %}
+
+{% endpaginate %}
+```
 
   </div>
 
 </div>
 
-
 {% stylesheet %}
 
-.collection-page{
-  margin-top:40px;
+.container{
+max-width:var(--page-width);
+margin:auto;
+padding:0 20px;
 }
 
+.collection-page{
+margin-top:40px;
+}
+
+/* HEADER */
+
 .collection-header{
-  text-align:center;
-  margin-bottom:40px;
+text-align:center;
+margin-bottom:40px;
 }
 
 .collection-title{
-  font-size:2.2rem;
-  font-weight:700;
-  margin-bottom:10px;
+font-size:2.2rem;
+font-weight:700;
+margin-bottom:10px;
+font-family:var(--font-heading--family);
 }
 
 .collection-description{
-  max-width:700px;
-  margin:auto;
-  opacity:.8;
+max-width:700px;
+margin:auto;
+opacity:.8;
 }
+
+/* GRID */
 
 .collection-products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:30px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:30px;
 }
 
+/* PRODUCT CARD */
+
 .product-card{
-  border-radius:8px;
-  overflow:hidden;
-  transition:transform .2s ease;
+border-radius:8px;
+overflow:hidden;
+transition:transform .2s ease;
 }
 
 .product-card:hover{
-  transform:translateY(-4px);
+transform:translateY(-4px);
 }
 
-.product-card-image img{
-  width:100%;
-  border-radius:8px;
+.product-card-image{
+position:relative;
+display:block;
+overflow:hidden;
 }
+
+.product-card img{
+width:100%;
+border-radius:8px;
+transition:opacity .3s ease, transform .3s ease;
+}
+
+.secondary-image{
+position:absolute;
+inset:0;
+opacity:0;
+}
+
+.product-card:hover .primary-image{
+opacity:0;
+}
+
+.product-card:hover .secondary-image{
+opacity:1;
+}
+
+.product-card:hover img{
+transform:scale(1.04);
+}
+
+/* SALE BADGE */
+
+.sale-badge{
+position:absolute;
+top:10px;
+left:10px;
+background:var(--color-sale-badge);
+color:white;
+font-size:.75rem;
+padding:5px 9px;
+border-radius:4px;
+font-weight:600;
+}
+
+/* CONTENT */
 
 .product-card-content{
-  padding-top:12px;
+padding-top:12px;
+text-align:center;
 }
 
 .product-card-title{
-  font-size:1rem;
-  margin-bottom:6px;
+font-size:1rem;
+margin-bottom:6px;
 }
 
 .product-card-title a{
-  text-decoration:none;
-  color:inherit;
+text-decoration:none;
+color:var(--color-foreground);
 }
+
+/* PRICE */
 
 .product-card-price{
-  font-weight:600;
+display:flex;
+justify-content:center;
+gap:8px;
+font-weight:600;
 }
 
+.compare{
+text-decoration:line-through;
+opacity:.6;
+font-weight:400;
+}
+
+/* PAGINATION */
+
 .collection-pagination{
-  margin-top:40px;
-  grid-column:1/-1;
-  text-align:center;
+margin-top:40px;
+grid-column:1/-1;
+text-align:center;
+}
+
+.collection-pagination a{
+margin:0 6px;
+text-decoration:none;
+color:var(--color-foreground);
+}
+
+.collection-pagination .current{
+font-weight:700;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.collection-title{
+font-size:1.8rem;
+}
+
+.collection-products{
+gap:20px;
+}
+
 }
 
 {% endstylesheet %}
 
-
-
 {% schema %}
 {
-  "name": "Collection page",
-  "settings": []
+"name": "Collection page",
+"settings": []
 }
 {% endschema %}

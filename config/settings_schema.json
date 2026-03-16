@@ -17,6 +17,16 @@
 				"label": "Store logo"
 			},
 			{
+				"type": "range",
+				"id": "logo_width",
+				"min": 80,
+				"max": 240,
+				"step": 10,
+				"unit": "px",
+				"label": "Logo width",
+				"default": 140
+			},
+			{
 				"type": "image_picker",
 				"id": "favicon",
 				"label": "Favicon"
@@ -26,6 +36,12 @@
 				"id": "brand_tagline",
 				"label": "Brand tagline",
 				"default": "Premium products designed for everyday life"
+			},
+			{
+				"type": "textarea",
+				"id": "brand_description",
+				"label": "Brand description",
+				"default": "High-quality products designed for modern lifestyles."
 			}
 		]
 	},
@@ -70,7 +86,13 @@
 			{
 				"type": "font_picker",
 				"id": "type_primary_font",
-				"label": "Primary font",
+				"label": "Body font",
+				"default": "work_sans_n4"
+			},
+			{
+				"type": "font_picker",
+				"id": "type_heading_font",
+				"label": "Heading font",
 				"default": "work_sans_n4"
 			}
 		]
@@ -104,6 +126,12 @@
 				"unit": "px",
 				"label": "Page margin",
 				"default": 20
+			},
+			{
+				"type": "checkbox",
+				"id": "enable_sticky_header",
+				"label": "Enable sticky header",
+				"default": true
 			}
 		]
 	},
@@ -146,6 +174,28 @@
 				"id": "button_text_color",
 				"label": "Button text color",
 				"default": "#ffffff"
+			},
+			{
+				"type": "color",
+				"id": "sale_badge_color",
+				"label": "Sale badge color",
+				"default": "#e11d48"
+			}
+		]
+	},
+
+	{
+		"name": "Buttons",
+		"settings": [
+			{
+				"type": "range",
+				"id": "button_corner_radius",
+				"min": 0,
+				"max": 20,
+				"step": 1,
+				"unit": "px",
+				"label": "Button corner radius",
+				"default": 6
 			}
 		]
 	},
@@ -176,6 +226,44 @@
 				"id": "trust_badge_3",
 				"label": "Badge 3",
 				"default": "💳 Money Back Guarantee"
+			}
+		]
+	},
+
+	{
+		"name": "Newsletter",
+		"settings": [
+			{
+				"type": "checkbox",
+				"id": "enable_newsletter",
+				"label": "Enable newsletter signup",
+				"default": true
+			}
+		]
+	},
+
+	{
+		"name": "Social Links",
+		"settings": [
+			{
+				"type": "url",
+				"id": "facebook",
+				"label": "Facebook"
+			},
+			{
+				"type": "url",
+				"id": "instagram",
+				"label": "Instagram"
+			},
+			{
+				"type": "url",
+				"id": "twitter",
+				"label": "Twitter"
+			},
+			{
+				"type": "url",
+				"id": "youtube",
+				"label": "YouTube"
 			}
 		]
 	},
