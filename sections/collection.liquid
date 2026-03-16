@@ -1,0 +1,148 @@
+{% comment %}
+  Collection page layout
+{% endcomment %}
+
+<div class="collection-page">
+
+  <header class="collection-header">
+
+    <h1 class="collection-title">
+      {{ collection.title }}
+    </h1>
+
+    {% if collection.description != blank %}
+      <div class="collection-description">
+        {{ collection.description }}
+      </div>
+    {% endif %}
+
+  </header>
+
+
+  <div class="collection-products">
+
+    {% paginate collection.products by 12 %}
+
+      {% for product in collection.products %}
+
+        <div class="product-card">
+
+          <a href="{{ product.url }}" class="product-card-image">
+
+            {% if product.featured_image %}
+              {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title }}
+            {% endif %}
+
+          </a>
+
+
+          <div class="product-card-content">
+
+            <h3 class="product-card-title">
+              <a href="{{ product.url }}">
+                {{ product.title }}
+              </a>
+            </h3>
+
+            <p class="product-card-price">
+              {{ product.price | money_with_currency }}
+            </p>
+
+          </div>
+
+        </div>
+
+      {% endfor %}
+
+
+      {% if paginate.pages > 1 %}
+        <div class="collection-pagination">
+          {{ paginate | default_pagination }}
+        </div>
+      {% endif %}
+
+    {% endpaginate %}
+
+  </div>
+
+</div>
+
+
+{% stylesheet %}
+
+.collection-page{
+  margin-top:40px;
+}
+
+.collection-header{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.collection-title{
+  font-size:2.2rem;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.collection-description{
+  max-width:700px;
+  margin:auto;
+  opacity:.8;
+}
+
+.collection-products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:30px;
+}
+
+.product-card{
+  border-radius:8px;
+  overflow:hidden;
+  transition:transform .2s ease;
+}
+
+.product-card:hover{
+  transform:translateY(-4px);
+}
+
+.product-card-image img{
+  width:100%;
+  border-radius:8px;
+}
+
+.product-card-content{
+  padding-top:12px;
+}
+
+.product-card-title{
+  font-size:1rem;
+  margin-bottom:6px;
+}
+
+.product-card-title a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.product-card-price{
+  font-weight:600;
+}
+
+.collection-pagination{
+  margin-top:40px;
+  grid-column:1/-1;
+  text-align:center;
+}
+
+{% endstylesheet %}
+
+
+
+{% schema %}
+{
+  "name": "Collection page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+{
+	"sections": {
+		"main": {
+			"type": "product",
+			"settings": {}
+		},
+		"benefits": {
+			"type": "usp-benefits",
+			"settings": {}
+		},
+		"recommendations": {
+			"type": "featured-products",
+			"settings": {
+				"heading": "You May Also Like"
+			}
+		},
+		"newsletter": {
+			"type": "newsletter",
+			"settings": {}
+		}
+	},
+	"order": ["main", "benefits", "recommendations", "newsletter"]
+}

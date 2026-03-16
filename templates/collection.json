@@ -1,0 +1,17 @@
+{
+	"sections": {
+		"main": {
+			"type": "collection",
+			"settings": {}
+		},
+		"benefits": {
+			"type": "usp-benefits",
+			"settings": {}
+		},
+		"newsletter": {
+			"type": "newsletter",
+			"settings": {}
+		}
+	},
+	"order": ["main", "benefits", "newsletter"]
+}

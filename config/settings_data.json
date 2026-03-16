@@ -1,0 +1,17 @@
+{
+	"current": {
+		"background_color": "#ffffff",
+		"foreground_color": "#333333",
+		"secondary_color": "#f5f5f5",
+		"accent_color": "#000000",
+		"button_color": "#000000",
+		"button_text_color": "#ffffff",
+		"enable_announcement": true,
+		"announcement_text": "🚚 Free Shipping on Orders Over $50",
+		"brand_tagline": "Premium products designed for everyday life",
+		"enable_trust_badges": true,
+		"trust_badge_1": "🔒 Secure Checkout",
+		"trust_badge_2": "🚚 Fast Shipping",
+		"trust_badge_3": "💳 Money Back Guarantee"
+	}
+}

@@ -1,0 +1,198 @@
+[
+	{
+		"name": "theme_info",
+		"theme_name": "Digital Heroes Theme",
+		"theme_version": "1.0.0",
+		"theme_author": "Digital Heroes Assignment",
+		"theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+		"theme_support_url": "https://support.shopify.com/"
+	},
+
+	{
+		"name": "Brand",
+		"settings": [
+			{
+				"type": "image_picker",
+				"id": "logo",
+				"label": "Store logo"
+			},
+			{
+				"type": "image_picker",
+				"id": "favicon",
+				"label": "Favicon"
+			},
+			{
+				"type": "text",
+				"id": "brand_tagline",
+				"label": "Brand tagline",
+				"default": "Premium products designed for everyday life"
+			}
+		]
+	},
+
+	{
+		"name": "Announcement Bar",
+		"settings": [
+			{
+				"type": "checkbox",
+				"id": "enable_announcement",
+				"label": "Enable announcement bar",
+				"default": true
+			},
+			{
+				"type": "text",
+				"id": "announcement_text",
+				"label": "Announcement text",
+				"default": "🚚 Free Shipping on Orders Over $50"
+			},
+			{
+				"type": "color",
+				"id": "announcement_bg",
+				"label": "Announcement background",
+				"default": "#000000"
+			},
+			{
+				"type": "color",
+				"id": "announcement_text_color",
+				"label": "Announcement text color",
+				"default": "#ffffff"
+			}
+		]
+	},
+
+	{
+		"name": "Typography",
+		"settings": [
+			{
+				"type": "header",
+				"content": "Fonts"
+			},
+			{
+				"type": "font_picker",
+				"id": "type_primary_font",
+				"label": "Primary font",
+				"default": "work_sans_n4"
+			}
+		]
+	},
+
+	{
+		"name": "Layout",
+		"settings": [
+			{
+				"type": "select",
+				"id": "max_page_width",
+				"label": "Page width",
+				"options": [
+					{
+						"value": "90rem",
+						"label": "Narrow"
+					},
+					{
+						"value": "110rem",
+						"label": "Wide"
+					}
+				],
+				"default": "90rem"
+			},
+			{
+				"type": "range",
+				"id": "min_page_margin",
+				"min": 10,
+				"max": 100,
+				"step": 1,
+				"unit": "px",
+				"label": "Page margin",
+				"default": 20
+			}
+		]
+	},
+
+	{
+		"name": "Colors",
+		"settings": [
+			{
+				"type": "color",
+				"id": "background_color",
+				"label": "Background color",
+				"default": "#ffffff"
+			},
+			{
+				"type": "color",
+				"id": "foreground_color",
+				"label": "Text color",
+				"default": "#333333"
+			},
+			{
+				"type": "color",
+				"id": "secondary_color",
+				"label": "Secondary color",
+				"default": "#f5f5f5"
+			},
+			{
+				"type": "color",
+				"id": "accent_color",
+				"label": "Accent color",
+				"default": "#000000"
+			},
+			{
+				"type": "color",
+				"id": "button_color",
+				"label": "Primary button color",
+				"default": "#000000"
+			},
+			{
+				"type": "color",
+				"id": "button_text_color",
+				"label": "Button text color",
+				"default": "#ffffff"
+			}
+		]
+	},
+
+	{
+		"name": "Trust Badges",
+		"settings": [
+			{
+				"type": "checkbox",
+				"id": "enable_trust_badges",
+				"label": "Show trust badges on product page",
+				"default": true
+			},
+			{
+				"type": "text",
+				"id": "trust_badge_1",
+				"label": "Badge 1",
+				"default": "🔒 Secure Checkout"
+			},
+			{
+				"type": "text",
+				"id": "trust_badge_2",
+				"label": "Badge 2",
+				"default": "🚚 Fast Shipping"
+			},
+			{
+				"type": "text",
+				"id": "trust_badge_3",
+				"label": "Badge 3",
+				"default": "💳 Money Back Guarantee"
+			}
+		]
+	},
+
+	{
+		"name": "Inputs",
+		"settings": [
+			{
+				"type": "range",
+				"id": "input_corner_radius",
+				"min": 0,
+				"max": 10,
+				"step": 1,
+				"unit": "px",
+				"label": "Input corner radius",
+				"default": 4
+			}
+		]
+	}
+]

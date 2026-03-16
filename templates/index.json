@@ -1,0 +1,29 @@
+{
+	"sections": {
+		"hero": {
+			"type": "hello-world",
+			"settings": {}
+		},
+		"featured_products": {
+			"type": "featured-products",
+			"settings": {}
+		},
+		"collections": {
+			"type": "collections",
+			"settings": {}
+		},
+		"benefits": {
+			"type": "usp-benefits",
+			"settings": {}
+		},
+		"testimonials": {
+			"type": "testimonials",
+			"settings": {}
+		},
+		"newsletter": {
+			"type": "newsletter",
+			"settings": {}
+		}
+	},
+	"order": ["hero", "featured_products", "collections", "benefits", "testimonials", "newsletter"]
+}

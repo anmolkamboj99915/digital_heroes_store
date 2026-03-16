@@ -1,0 +1,164 @@
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+
+    <div class="footer-brand">
+
+      <h3 class="footer-logo">
+        <a href="{{ routes.root_url }}">
+          {{ shop.name }}
+        </a>
+      </h3>
+
+      <p class="footer-description">
+        Premium products designed to improve everyday life.
+        Quality, comfort and performance you can trust.
+      </p>
+
+    </div>
+
+
+
+    <div class="footer-links">
+
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}" class="footer-link">
+            {{ link.title }}
+          </a>
+        {% endfor %}
+      {% endif %}
+
+    </div>
+
+
+
+    {% if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 %}
+    <div class="footer-payments">
+
+      {% for type in shop.enabled_payment_types %}
+        {{ type | payment_type_svg_tag }}
+      {% endfor %}
+
+    </div>
+    {% endif %}
+
+  </div>
+
+
+
+  <div class="footer-bottom">
+
+    <p class="footer-copyright">
+
+      &copy; {{ 'now' | date: '%Y' }}
+      {{ shop.name | link_to: routes.root_url }}
+
+    </p>
+
+  </div>
+
+</footer>
+
+
+
+{% stylesheet %}
+
+.site-footer{
+  margin-top:80px;
+  background:#f7f7f7;
+  padding:50px 20px 20px;
+}
+
+.footer-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:40px;
+  align-items:start;
+}
+
+.footer-logo a{
+  text-decoration:none;
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--color-foreground);
+}
+
+.footer-description{
+  margin-top:12px;
+  opacity:.75;
+  max-width:280px;
+}
+
+.footer-links{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.footer-link{
+  text-decoration:none;
+  color:var(--color-foreground);
+  font-size:.9rem;
+  opacity:.9;
+}
+
+.footer-link:hover{
+  opacity:1;
+}
+
+.footer-payments{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.footer-payments svg{
+  height:26px;
+}
+
+.footer-bottom{
+  margin-top:40px;
+  text-align:center;
+  font-size:.85rem;
+  opacity:.7;
+}
+
+@media(max-width:900px){
+
+.footer-container{
+  grid-template-columns:1fr;
+  text-align:center;
+}
+
+.footer-description{
+  margin:auto;
+}
+
+}
+
+{% endstylesheet %}
+
+
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

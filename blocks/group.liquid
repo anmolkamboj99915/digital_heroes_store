@@ -1,0 +1,112 @@
+{% doc %}
+  Renders a group of blocks with configurable layout direction, gap and
+  alignment.
+
+  This component groups blocks horizontally or vertically and is used
+  by many sections for flexible layouts.
+{% enddoc %}
+
+<div
+  class="group {{ block.settings.layout_direction }}"
+  style="
+    --padding: {{ block.settings.padding }}px;
+    --alignment: {{ block.settings.alignment }};
+  "
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 16px;
+}
+
+.group--horizontal {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--padding);
+}
+
+.group--vertical {
+  flex-direction: column;
+  align-items: var(--alignment, flex-start);
+  padding: var(--padding) 0;
+}
+
+@media (max-width: 768px) {
+
+.group--horizontal {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Group",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout_direction",
+      "label": "Layout direction",
+      "default": "group--vertical",
+      "options": [
+        { "value": "group--horizontal", "label": "Horizontal" },
+        { "value": "group--vertical", "label": "Vertical" }
+      ]
+    },
+    {
+      "visible_if": "{{ block.settings.layout_direction == 'group--vertical' }}",
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "default": "flex-start",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "default": 0,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Column group",
+      "category": "Layout",
+      "settings": {
+        "layout_direction": "group--vertical",
+        "alignment": "flex-start",
+        "padding": 0
+      }
+    },
+    {
+      "name": "Row group",
+      "category": "Layout",
+      "settings": {
+        "layout_direction": "group--horizontal",
+        "padding": 0
+      }
+    }
+  ]
+}
+{% endschema %}

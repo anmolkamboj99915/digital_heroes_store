@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}" dir="ltr">
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>
+      {{ page_title }}
+      {% if current_tags %} – {{ current_tags | join: ', ' }}{% endif %}
+      {% if current_page != 1 %} – Page {{ current_page }}{% endif %}
+      – {{ shop.name }}
+    </title>
+
+    <meta name="description" content="{{ page_description | escape }}">
+
+    {% render 'css-variables' %}
+
+    {% unless settings.type_primary_font.system? %}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {% endunless %}
+
+    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {% render 'meta-tags' %}
+
+    {% if settings.favicon != blank %}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {% endif %}
+
+    {{ content_for_header }}
+
+  </head>
+
+  <body class="template-{{ template.name }}">
+
+    <!-- Accessibility Skip Link -->
+    <a class="skip-to-content-link" href="#MainContent">
+      Skip to content
+    </a>
+
+
+    <!-- Announcement Bar -->
+    {% if settings.announcement_text != blank %}
+      <div class="announcement-bar">
+        <div class="announcement-bar-inner">
+          <p>{{ settings.announcement_text }}</p>
+        </div>
+      </div>
+    {% endif %}
+
+
+    <!-- Header -->
+    {% sections 'header-group' %}
+
+
+    <!-- Mobile Menu Drawer -->
+    <div id="MobileMenu" class="mobile-menu">
+      <div class="mobile-menu-inner">
+
+        <button class="mobile-menu-close" aria-label="Close Menu">
+          ×
+        </button>
+
+        {% if linklists.main-menu.links.size > 0 %}
+          <nav class="mobile-nav">
+            {% for link in linklists.main-menu.links %}
+              <a href="{{ link.url }}" class="mobile-nav-link">
+                {{ link.title }}
+              </a>
+            {% endfor %}
+          </nav>
+        {% endif %}
+
+      </div>
+    </div>
+
+
+    <!-- Main Page Content -->
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+
+    <!-- Footer -->
+    {% sections 'footer-group' %}
+
+
+    <!-- Minimal JS for mobile menu -->
+    <script>
+
+      document.addEventListener("DOMContentLoaded", function(){
+
+        const menuButton = document.querySelector(".menu-toggle");
+        const mobileMenu = document.getElementById("MobileMenu");
+        const closeButton = document.querySelector(".mobile-menu-close");
+
+        if(menuButton){
+          menuButton.addEventListener("click", function(){
+            mobileMenu.classList.add("active");
+          });
+        }
+
+        if(closeButton){
+          closeButton.addEventListener("click", function(){
+            mobileMenu.classList.remove("active");
+          });
+        }
+
+      });
+
+    </script>
+
+  </body>
+</html>

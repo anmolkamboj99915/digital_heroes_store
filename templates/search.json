@@ -1,0 +1,13 @@
+{
+	"sections": {
+		"main": {
+			"type": "search",
+			"settings": {}
+		},
+		"newsletter": {
+			"type": "newsletter",
+			"settings": {}
+		}
+	},
+	"order": ["main", "newsletter"]
+}

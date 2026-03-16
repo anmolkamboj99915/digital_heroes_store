@@ -1,0 +1,305 @@
+<div class="product-page">
+
+  <!-- PRODUCT GALLERY -->
+  <div class="product-gallery">
+
+    {% if product.featured_image %}
+      <div class="product-main-image">
+        {{ product.featured_image | image_url: width: 1000 | image_tag: alt: product.title }}
+      </div>
+    {% endif %}
+
+    {% if product.images.size > 1 %}
+      <div class="product-thumbnails">
+
+        {% for image in product.images %}
+          <div class="thumbnail">
+            {{ image | image_url: width: 300 | image_tag: alt: product.title }}
+          </div>
+        {% endfor %}
+
+      </div>
+    {% endif %}
+
+  </div>
+
+
+
+  <!-- PRODUCT DETAILS -->
+  <div class="product-details">
+
+    <h1 class="product-title">
+      {{ product.title }}
+    </h1>
+
+
+    <div class="product-price-wrapper">
+
+      <span class="product-price">
+        {{ product.price | money_with_currency }}
+      </span>
+
+      {% if product.compare_at_price > product.price %}
+        <span class="product-compare">
+          {{ product.compare_at_price | money_with_currency }}
+        </span>
+      {% endif %}
+
+    </div>
+
+
+
+    <!-- PRODUCT DESCRIPTION -->
+    <div class="product-description">
+      {{ product.description }}
+    </div>
+
+
+
+    <!-- PRODUCT FORM -->
+    <div class="product-form-wrapper">
+
+      {% form 'product', product %}
+
+        {% assign current_variant = product.selected_or_first_available_variant %}
+
+        {% if product.variants.size > 1 %}
+
+          <label class="variant-label">
+            Choose option
+          </label>
+
+          <select name="id" class="variant-select">
+
+            {% for variant in product.variants %}
+
+              <option
+                value="{{ variant.id }}"
+                {% if variant == current_variant %}selected{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+              >
+                {{ variant.title }} - {{ variant.price | money_with_currency }}
+              </option>
+
+            {% endfor %}
+
+          </select>
+
+        {% endif %}
+
+
+
+        <!-- QUANTITY -->
+        <div class="quantity-wrapper">
+
+          <label>Quantity</label>
+
+          <input
+            type="number"
+            name="quantity"
+            value="1"
+            min="1"
+            class="quantity-input"
+          >
+
+        </div>
+
+
+
+        <!-- ADD TO CART -->
+        <button
+          type="submit"
+          class="add-to-cart"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+
+          {% if current_variant.available %}
+            Add to Cart
+          {% else %}
+            Sold Out
+          {% endif %}
+
+        </button>
+
+
+        {{ form | payment_button }}
+
+      {% endform %}
+
+    </div>
+
+
+
+    <!-- TRUST BADGES -->
+    {% if settings.enable_trust_badges %}
+      <div class="trust-badges">
+
+        {% if settings.trust_badge_1 != blank %}
+          <div class="trust-badge">
+            {{ settings.trust_badge_1 }}
+          </div>
+        {% endif %}
+
+        {% if settings.trust_badge_2 != blank %}
+          <div class="trust-badge">
+            {{ settings.trust_badge_2 }}
+          </div>
+        {% endif %}
+
+        {% if settings.trust_badge_3 != blank %}
+          <div class="trust-badge">
+            {{ settings.trust_badge_3 }}
+          </div>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+
+
+<!-- STICKY ADD TO CART -->
+<div class="sticky-add-to-cart">
+
+  <div class="sticky-product-info">
+    <strong>{{ product.title }}</strong>
+    <span>{{ product.price | money }}</span>
+  </div>
+
+  <button onclick="document.querySelector('.add-to-cart').click()">
+    Add to Cart
+  </button>
+
+</div>
+
+
+
+{% stylesheet %}
+
+.product-page{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  margin-top:40px;
+}
+
+/* gallery */
+
+.product-gallery{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.product-main-image img{
+  width:100%;
+  border-radius:10px;
+}
+
+.product-thumbnails{
+  display:flex;
+  gap:10px;
+}
+
+.thumbnail img{
+  width:70px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* title */
+
+.product-title{
+  font-size:2rem;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+/* price */
+
+.product-price-wrapper{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.product-price{
+  font-size:1.5rem;
+  font-weight:700;
+}
+
+.product-compare{
+  text-decoration:line-through;
+  opacity:.6;
+}
+
+/* description */
+
+.product-description{
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+/* variant */
+
+.variant-select{
+  width:100%;
+  padding:10px;
+  margin-bottom:20px;
+}
+
+/* quantity */
+
+.quantity-wrapper{
+  margin-bottom:20px;
+}
+
+.quantity-input{
+  width:80px;
+  padding:8px;
+}
+
+/* button */
+
+.add-to-cart{
+  width:100%;
+  padding:14px;
+  font-weight:600;
+  border:none;
+  border-radius:6px;
+  background:var(--color-foreground);
+  color:white;
+  cursor:pointer;
+  margin-bottom:12px;
+}
+
+.add-to-cart:hover{
+  opacity:.85;
+}
+
+/* responsive */
+
+@media(max-width:900px){
+
+.product-page{
+  grid-template-columns:1fr;
+}
+
+}
+
+{% endstylesheet %}
+
+
+{% schema %}
+{
+  "name": "Product page",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
